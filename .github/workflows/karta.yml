@@ -17,11 +17,16 @@ jobs:
       - run: python vaderkarta.py
         env:
           TRAFIKVERKET_KEY: ${{ secrets.TRAFIKVERKET_KEY }}
+      - run: python kladsida.py
+        continue-on-error: true
+        env:
+          TRAFIKVERKET_KEY: ${{ secrets.TRAFIKVERKET_KEY }}
       - run: |
           mkdir -p docs
           mv vaderkarta.html docs/index.html
+          if [ -f klader.html ]; then mv klader.html docs/klader.html; fi
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add docs/index.html
+          git add docs/
           git commit -m "Uppdaterad karta" || exit 0
           git push
